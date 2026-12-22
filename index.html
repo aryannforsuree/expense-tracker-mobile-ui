@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>Expense Tracker</h1>
+      <p class="subtitle">Local state &amp; JSON storage</p>
+    </header>
+
+    <section class="summary-card" aria-label="Summary">
+      <div class="balance-block">
+        <span>Balance</span>
+        <strong id="balance-value">₹0</strong>
+      </div>
+      <div class="totals-row">
+        <div>
+          <span>Income</span>
+          <strong id="income-value" class="income">₹0</strong>
+        </div>
+        <div>
+          <span>Expenses</span>
+          <strong id="expense-value" class="expense">₹0</strong>
+        </div>
+      </div>
+    </section>
+
+    <form id="expense-form" class="card form-card" novalidate>
+      <div class="field">
+        <label for="title-input">Title</label>
+        <input id="title-input" name="title" type="text" placeholder="e.g. Mess lunch, Metro" required />
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="amount-input">Amount (₹)</label>
+          <input id="amount-input" name="amount" type="number" min="1" step="0.01" placeholder="120" required />
+        </div>
+        <div class="field">
+          <label for="type-input">Type</label>
+          <select id="type-input" name="type">
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="category-input">Category</label>
+          <select id="category-input" name="category">
+            <option value="Food">Food</option>
+            <option value="Travel">Travel</option>
+            <option value="Study">Study</option>
+            <option value="Bills">Bills</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="date-input">Date</label>
+          <input id="date-input" name="date" type="date" required />
+        </div>
+      </div>
+
+      <p id="form-error" class="error-text" hidden></p>
+      <button type="submit" class="btn-primary">Add Entry</button>
+    </form>
+
+    <section class="filters" aria-label="Filters">
+      <button type="button" class="chip is-active" data-filter="All">All</button>
+      <button type="button" class="chip" data-filter="expense">Expenses</button>
+      <button type="button" class="chip" data-filter="income">Income</button>
+      <select id="category-filter" aria-label="Filter by category">
+        <option value="All">All categories</option>
+        <option value="Food">Food</option>
+        <option value="Travel">Travel</option>
+        <option value="Study">Study</option>
+        <option value="Bills">Bills</option>
+        <option value="Other">Other</option>
+      </select>
+    </section>
+
+    <ul id="tx-list" class="tx-list" aria-live="polite"></ul>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
